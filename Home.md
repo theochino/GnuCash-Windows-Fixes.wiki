@@ -1,5 +1,10 @@
 [03/15/2015 - 9:55 am] First compile and failed at step #2.
-<CODE>
+
+* First note: The script did not download the latest version of GIT.
+(Could look for GIT on the person computer instead of installing it.)
+// This will need to be changed.
+
+<PRE>
 Microsoft (R) Windows Script Host Version 5.8
 Copyright (C) Microsoft Corporation. All rights reserved.
 
@@ -45,6 +50,6 @@ Failed to set up GnuCash git repository.
 Cannot continue until this has been resolved.
 
 Pres enter to continue...
-</CODE
+</PRE>
 
 Log of the work needed to make the compile work.
