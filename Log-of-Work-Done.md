@@ -1,3 +1,25 @@
+[03/15/2015 - 10:02 am] Ran the script verbatim to see what would happen. Same error. 
+After installing on a dev system, it did download the GIT correctly.
+
+<PRE>
+[...]
+Continue with the set up (Y/N) ? y
+Checking c:\soft\mingw\bin\mingw-get.exe... Found, no need to install
+Installing msys and wget... Success
+Checking c:\soft\git-1.7.10\bin\git.exe... Found, no need to install
+Checking if c:\soft\gnucash.git
+         is a GnuCash git repository... Not found
+Set up GnuCash git repository...
+Failed
+
+*** ERROR ***
+Failed to set up GnuCash git repository.
+
+Cannot continue until this has been resolved.
+
+Pres enter to continue...
+</PRE>
+
 [03/15/2015 - 9:55 am] First compile and failed at step #2.
 
 * First note: The script did not download the latest version of GIT.
