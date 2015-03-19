@@ -1,2 +1,1 @@
-
-Log of the work needed to make the compile work.
+Here is the log of the work done : [[ ]]
