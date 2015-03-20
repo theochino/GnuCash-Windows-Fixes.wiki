@@ -1,3 +1,8 @@
+[03/16/2015 - 2:39 am] The repository has been moved so starting from scratch.
+<CODE>
+Windows build specifics are now handled in gnucash-on-windows repository Code is here : https://github.com/Gnucash/gnucash-on-windows 
+</CODE>
+
 [03/16/2015 - 1:54 am] Found that the original install failed because it can't find the following file.
 <CODE>c:\soft\gnucash.git\packaging\win32\install.sh</CODE>
 
