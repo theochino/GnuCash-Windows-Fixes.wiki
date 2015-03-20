@@ -1,6 +1,7 @@
-[03/16/2015 - 1:54 am] Found that the original install failed because it can find the following file.
+[03/16/2015 - 1:54 am] Found that the original install failed because it can't find the following file.
 <CODE>c:\soft\gnucash.git\packaging\win32\install.sh</CODE>
 
+What is that file for because it is mentioned in other places.
 
 [03/15/2015 - 10:02 am] Ran the script verbatim to see what would happen. Same error. 
 After installing on a dev system, it did download the GIT correctly.
