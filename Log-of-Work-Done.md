@@ -1,3 +1,5 @@
+[03/16/2015 - 3:19 am] Restarting the install. The install.sh couldn't find the perl install.
+
 [03/16/2015 - 2:39 am] The repository has been moved so starting from scratch.
 <CODE>
 Windows build specifics are now handled in gnucash-on-windows repository Code is here : https://github.com/Gnucash/gnucash-on-windows 
