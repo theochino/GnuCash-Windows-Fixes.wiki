@@ -1,3 +1,5 @@
+[03/21/2015 - 3:06 pm] The failure is caused by a different version number in mingw-get.exe. The error is very violent for what it is. The error that should appear is : "The version # is not found" or something like that.
+
 [03/21/2015 - 2:44 pm] It failed again but this time in inst_mingw() in install-impl.sh. The crash is quite brutal because a pop up appears saying that mingw-get.exe has stopped working; a problem cause the program to stop .... 
 
 Further investigation seem to be quite benign. Missing package mingw32-mingwrt-dev v3.20-2.
