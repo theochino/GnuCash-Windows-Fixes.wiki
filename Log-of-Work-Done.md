@@ -1,4 +1,7 @@
-[03/21/2015 - 2:44 pm] It failed again but this time in inst_mingw() in install-impl.sh
+[03/21/2015 - 2:44 pm] It failed again but this time in inst_mingw() in install-impl.sh. The crash is quite brutal because a pop up appears saying that mingw-get.exe has stopped working; a problem cause the program to stop .... 
+
+Further investigation seem to be quite benign. Missing package mingw32-mingwrt-dev v3.20-2.
+(Also, since it's VMWare, removed all the User Account Controls so popups would not appear on GIT install. Let the script have full control.)
 
 [03/16/2015 - 3:19 am] Restarting the install. The install.sh couldn't find the perl install. Installed Active Perl.
 
