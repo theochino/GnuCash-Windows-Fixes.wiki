@@ -1,4 +1,6 @@
-[03/16/2015 - 3:19 am] Restarting the install. The install.sh couldn't find the perl install.
+[03/21/2015 - 2:44 pm] It failed again but this time in inst_mingw() in install-impl.sh
+
+[03/16/2015 - 3:19 am] Restarting the install. The install.sh couldn't find the perl install. Installed Active Perl.
 
 [03/16/2015 - 2:39 am] The repository has been moved so starting from scratch.
 <CODE>
