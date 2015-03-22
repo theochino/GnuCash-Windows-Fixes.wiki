@@ -1,5 +1,11 @@
 [03/22/2015 - 1:15 am] Idiotic move since config.h is created by autogen.m4 or something like that.
 
+Logs in config.log show line 1798
+<PRE>
+configure:19208: checking for struct timespec
+configure:19236: result: no
+</PRE>
+
 [03/22/2015 - 1:07 am] The compilation failed with 
 <PRE>
 libtool: compile:  gcc -DHAVE_CONFIG_H -I.. -I.. -I.. -I/c/gcdev/readline/includ
