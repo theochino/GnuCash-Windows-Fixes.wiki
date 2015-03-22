@@ -1,3 +1,76 @@
+[03/22/2015 - 1:07 am] The compilation failed with 
+<CODE>
+libtool: compile:  gcc -DHAVE_CONFIG_H -I.. -I.. -I.. -I/c/gcdev/readline/includ
+e -I/c/gcdev/regex/include -I/c/gcdev/readline/include -I/c/gcdev/regex/include
+-pthread -g -O2 -Wall -Wmissing-prototypes -c async.c  -DDLL_EXPORT -DPIC -o .li
+bs/libguile_la-async.o
+In file included from c:\gcdev\mingw\include\unistd.h:95:0,
+                 from async.c:41:
+c:\gcdev\mingw\include\parts\time.h:65:8: error: redefinition of 'struct timespe
+c'
+ struct timespec
+        ^
+In file included from ../libguile/pthread-threads.h:28:0,
+                 from ../libguile/threads.h:34,
+                 from ../libguile/gc.h:28,
+                 from ../libguile/_scm.h:69,
+                 from async.c:25:
+c:\gcdev\mingw\include\pthread.h:320:8: note: originally defined here
+ struct timespec {
+        ^
+async.c: In function 'scm_i_queue_async_cell':
+async.c:243:14: warning: variable 'count' set but not used [-Wunused-but-set-var
+iable]
+       size_t count;
+              ^
+make[3]: *** [libguile_la-async.lo] Error 1
+make[3]: Leaving directory `/c/gcdev/tmp/guile-1.8.8/libguile'
+make[2]: *** [all] Error 2
+make[2]: Leaving directory `/c/gcdev/tmp/guile-1.8.8/libguile'
+make[1]: *** [all-recursive] Error 1
+make[1]: Leaving directory `/c/gcdev/tmp/guile-1.8.8'
+make: *** [all] Error 2
+</CODE>
+
+and after looking in **\gcdev\mingw\include\parts\time.h**
+
+<PRE>
+#if defined __need_struct_timespec && ! __struct_timespec_defined
+/*
+ * Structure timespec is mandated by POSIX, for specification of
+ * intervals with the greatest precision supported by the OS kernel.
+ * Although this allows for specification to nanosecond precision, do
+ * not be deluded into any false expectation that such short intervals
+ * can be realized on Windows; on Win9x derivatives, the metronome used
+ * by the process scheduler has a period of ~55 milliseconds, while for
+ * WinNT derivatives, the corresponding period is ~15 milliseconds; thus,
+ * the shortest intervals which can be realistically timed will range
+ * from 0..55 milliseconds on Win9x hosts, and from 0..15 ms on WinNT,
+ * with period values normally distributed around means of ~27.5 ms
+ * and ~7.5 ms, for the two system types respectively.
+ */
+struct timespec
+{
+  /* Period is sum of tv_sec + tv_nsec; use fundamental integer types
+   * to avoid 32-bit vs. 64-bit time_t ambiguity.
+   */
+  long long	tv_sec; 	/* seconds */
+  long  	tv_nsec;	/* nanoseconds */
+};
+# define __struct_timespec_defined  1
+#endif
+</PRE>
+
+uncommented the following in **\gcdev\tmp\guile-1.8.8\config.h**
+
+<PRE>
+/* Define this if your system defines struct timespec via either <time.h> or
+   <pthread.h>. */
+#undef HAVE_STRUCT_TIMESPEC 
+</PRE>
+
+It's too late in the night to read the rest and figure out the use of that time structure but if it doesn't compile, will have to.
+
 [03/21/2015 - 3:06 pm] The failure is caused by a different version number in mingw-get.exe. The error is very violent for what it is. The error that should appear is : "The version # is not found" or something like that.
 
 [03/21/2015 - 2:44 pm] It failed again but this time in inst_mingw() in install-impl.sh. The crash is quite brutal because a pop up appears saying that mingw-get.exe has stopped working; a problem cause the program to stop .... 
