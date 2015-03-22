@@ -1,5 +1,5 @@
 [03/22/2015 - 1:07 am] The compilation failed with 
-<CODE>
+<PRE>
 libtool: compile:  gcc -DHAVE_CONFIG_H -I.. -I.. -I.. -I/c/gcdev/readline/includ
 e -I/c/gcdev/regex/include -I/c/gcdev/readline/include -I/c/gcdev/regex/include
 -pthread -g -O2 -Wall -Wmissing-prototypes -c async.c  -DDLL_EXPORT -DPIC -o .li
@@ -30,7 +30,7 @@ make[2]: Leaving directory `/c/gcdev/tmp/guile-1.8.8/libguile'
 make[1]: *** [all-recursive] Error 1
 make[1]: Leaving directory `/c/gcdev/tmp/guile-1.8.8'
 make: *** [all] Error 2
-</CODE>
+</PRE>
 
 and after looking in **\gcdev\mingw\include\parts\time.h**
 
