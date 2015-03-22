@@ -6,6 +6,56 @@ configure:19208: checking for struct timespec
 configure:19236: result: no
 </PRE>
 
+Line 15426 of configure
+<PRE>
+# Reasons for testing:
+#   pthread.h - only available with pthreads.  ACX_PTHREAD doesn't
+#       check this specifically, we need it for the timespec test below.
+</PRE>
+
+Line 19208 of configure
+
+<PRE>
+# On mingw, struct timespec is in <pthread.h>.
+#
+{ $as_echo "$as_me:${as_lineno-$LINENO}: checking for struct timespec" >&5
+$as_echo_n "checking for struct timespec... " >&6; }
+if ${scm_cv_struct_timespec+:} false; then :
+  $as_echo_n "(cached) " >&6
+else
+  cat confdefs.h - <<_ACEOF >conftest.$ac_ext
+/* end confdefs.h.  */
+
+#include <time.h>
+#if HAVE_PTHREAD_H
+#include <pthread.h>
+#endif
+int
+main ()
+{
+struct timespec t;  t.tv_nsec = 100
+  ;
+  return 0;
+}
+_ACEOF
+if ac_fn_c_try_compile "$LINENO"; then :
+  scm_cv_struct_timespec="yes"
+else
+  scm_cv_struct_timespec="no"
+fi
+rm -f core conftest.err conftest.$ac_objext conftest.$ac_ext
+fi
+
+{ $as_echo "$as_me:${as_lineno-$LINENO}: result: $scm_cv_struct_timespec" >&5
+$as_echo "$scm_cv_struct_timespec" >&6; }
+if test $scm_cv_struct_timespec = yes; then
+
+$as_echo "#define HAVE_STRUCT_TIMESPEC 1" >>confdefs.h
+
+fi
+</PRE>
+
+
 [03/22/2015 - 1:07 am] The compilation failed with 
 <PRE>
 libtool: compile:  gcc -DHAVE_CONFIG_H -I.. -I.. -I.. -I/c/gcdev/readline/includ
